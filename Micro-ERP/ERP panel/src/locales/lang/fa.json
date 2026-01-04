@@ -1,0 +1,111 @@
+{
+    "nav": {
+        "generalSettings": "تنظیمات عمومی سیستم",
+        "userManagement": "مدیریت کاربران و دسترسی‌ها",
+        "customization": "سفارشی‌سازی سیستم",
+        "security": "امنیت سیستم",
+        "baseData": "مدیریت داده‌های پایه و تنظیمات ماژول‌ها",
+        "monitoring": "کنترل عملکرد و مانیتورینگ",
+        "reports": "گزارش‌گیری و داشبورد مدیریتی",
+        "training": "آموزش و پشتیبانی کاربران",
+        "collapseMenu": {
+            "collapseMenu": "زیرمنو نمونه",
+            "item1": "آیتم زیرمنو ۱",
+            "item2": "آیتم زیرمنو ۲"
+        },
+        "groupMenu": {
+            "groupMenu": "منوی گروهی",
+            "single": "آیتم تکی در منوی گروهی",
+            "collapse": {
+                "collapse": "منوی تودرتو در گروه",
+                "item1": "آیتم اول گروه",
+                "item2": "آیتم دوم گروه"
+            }
+        }
+    },
+    "auth": {
+        "validation": {
+            "fullNameRequired": "وارد کردن نام کامل الزامی است",
+            "userNameRequired": "وارد کردن نام کاربری الزامی است",
+            "userNameInvalid": "شماره باید 11 رقمی باشد",
+            "emailInvalid": "فرمت ایمیل معتبر نیست",
+            "passwordRequired": "رمز عبور الزامی است",
+            "passwordMinLength": "رمز عبور باید حداقل ۸ کاراکتر باشد",
+            "passwordUpperCase": "باید حداقل یک حرف بزرگ داشته باشد",
+            "passwordNumber": "باید حداقل یک عدد داشته باشد",
+            "passwordSpecialChar": "باید حداقل یک علامت خاص داشته باشد",
+            "confirmPasswordRequired": "تایید رمز عبور الزامی است",
+            "passwordMismatch": "رمز عبور و تایید آن یکسان نیستند"
+        },
+        "signUp": {
+            "signUp": "ثبت نام",
+            "fullname": "نام کامل کاربر",
+            "userName": "نام کاربری (تلفن همراه)",
+            "email": "ایمیل",
+            "password": "رمز عبور",
+            "confirmPassword": "تایید رمز عبور",
+            "submitButton": "ثبت نام",
+            "backText": "بازگشت به",
+            "signIn": "ورود",
+            "messages": {
+                "success": "ثبت نام با موفقیت انجام شد!",
+                "error": "خطا در ثبت نام"
+            }
+        },
+
+        "otp": {
+            "OTPVerification": "کد یکبار مصرف",
+            "OtpText": "کد یکبار مصرف به شماره شما ارسال شده است.",
+            "verify": "تایید",
+            "didntResive": "کد را دریافت نکرده اید؟ ",
+            "ResendOTP": "ارسال دوباره کد",
+            "wrongCode":"کد وارد شده اشتباه است"
+        },
+        "signIn": {
+            "welcomeTitle": "خوش آمدید!",
+            "welcomeSubtitle": "لطفاً اطلاعات کاربری خود را برای ورود وارد کنید!",
+            "forgotPassword": "رمز عبور خود را فراموش کرده‌اید؟",
+            "newUser": "ثبت نام کاربر جدید",
+            "noAccountText": "هنوز حساب کاربری ندارید؟",
+            "registerLink": "ورود",
+            "userName": "نام کاربری",
+            "password": "رمز عبور",
+            "unableSignin":"نام کاربری یا پسورد اشتباه است",
+            "noStockMessage":"تعداد کد های ارسال شده بیشتر از حد مجاز است"
+        },
+        "forgotPassword": {
+            "title": "فراموشی رمز عبور",
+            "description": "لطفا شماره تلفن خود را برای ارسال کد تایید وارد کنید.",
+            "emailTitle": "Check your email",
+            "emailDescription": "We have sent a password recovery to your email",
+            "continue": "ادامه",
+            "backText": "بازگشت به",
+            "signIn": "ورود",
+            "errorMessage": "خطایی رخ داده است.",
+            "phoneNumber": "شماره تلفن",
+            "confirm": "تایید"
+        },
+        "resetPassword":{
+            "resetDoneTitle": "بازیابی انجام شد",
+            "resetDoneDescription": "رمز عبور شما با موفقیت بازنشانی شد.",
+            "setNewPasswordTitle": "رمز عبور جدید",
+            "setNewPasswordDescription": "رمز عبور جدید شما باید با رمز قبلی متفاوت باشد.",
+            "continue": "ادامه",
+            "backText": "بازگشت به",
+            "signIn": "ورود",
+            "errorMessage": "خطایی رخ داده است.",
+            "password": "رمز عبور",
+            "confirmPassword": "تایید رمز عبور",
+            "submit":"تایید"
+          },
+          "getPhoneNumber": {
+            "title": "شماره تلفن",
+            "description": "لطفا شماره تلفن خود را برای ارسال کد تایید وارد کنید.",
+            "continue": "ادامه",
+            "errorMessage": "خطایی رخ داده است.",
+            "phoneNumber": "شماره تلفن",
+            "confirm": "تایید"
+          }
+          
+    }
+}

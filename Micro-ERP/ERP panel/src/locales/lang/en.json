@@ -1,0 +1,107 @@
+{
+    "nav": {
+        "generalSettings": "System General Settings",
+        "userManagement": "User and Access Management",
+        "customization": "System Customization",
+        "security": "System Security",
+        "baseData": "Base Data & Module Settings",
+        "monitoring": "Performance Control & Monitoring",
+        "reports": "Reporting & Management Dashboard",
+        "training": "User Training & Support",
+        "collapseMenu": {
+            "collapseMenu": "Sample Submenu",
+            "item1": "Submenu Item 1",
+            "item2": "Submenu Item 2"
+        },
+        "groupMenu": {
+            "groupMenu": "Group Menu",
+            "single": "Group Single Menu Item",
+            "collapse": {
+                "collapse": "Group Collapsible Menu",
+                "item1": "Group Collapse Menu Item 1",
+                "item2": "Group Collapse Menu Item 2"
+            }
+        }
+    },
+    "auth": {
+        "signUp": {
+            "signUp": "Sign Up",
+            "fullname": "Full Name",
+            "userName": "Username (Phone Number)",
+            "email": "Email",
+            "password": "Password",
+            "confirmPassword": "Confirm Password",
+            "submitButton": "Sign Up",
+            "validation": {
+                "fullNameRequired": "Full name is required",
+                "userNameRequired": "Usernumber is required",
+                "userNameInvalid": "Phone number must be 11 digits",
+                "emailInvalid": "Invalid email format",
+                "passwordRequired": "Password is required",
+                "passwordMinLength": "Password must be at least 8 characters",
+                "passwordUpperCase": "Must contain at least one uppercase letter",
+                "passwordNumber": "Must contain at least one number",
+                "passwordSpecialChar": "Must contain at least one special character",
+                "confirmPasswordRequired": "Password confirmation is required",
+                "passwordMismatch": "Password and confirmation do not match"
+            },
+            "messages": {
+                "success": "Sign up successful!",
+                "error": "Sign up failed"
+            }
+        },
+        "otp": {
+            "OTPVerification": "OTP Verification",
+            "OtpText": "We have sent you One Time Password to your phone number.",
+            "verify": "verify",
+            "didntResive": "Din&apos;t receive OTP? ",
+            "ResendOTP": "Resend OTP",
+            "wrongCode":"code is incorrect"
+        },
+        "signIn": {
+            "welcomeTitle": "Welcome!",
+            "welcomeSubtitle": "Please enter your credentials to sign in!",
+            "forgotPassword": "Forgot your password?",
+            "newUser": "Register a new account",
+            "noAccountText": "Don't have an account yet?",
+            "registerLink": "Sign In",
+            "userName": "Username",
+            "password": "Password",
+            "unableSignin": "wrong username or password",
+            "noStockMessage": "Too many code was send"
+        },
+        "forgotPassword": {
+            "title": "Forgot Password",
+            "description": "Please enter your phone number to receive a verification code.",
+            "emailTitle": "Check your email",
+            "emailDescription": "We have sent a password recovery link to your email.",
+            "continue": "Continue",
+            "backText": "Back to",
+            "signIn": "Sign In",
+            "errorMessage": "An error occurred.",
+            "phoneNumber": "phone number",
+            "confirm": "submit"
+        },
+        "resetPassword": {
+            "resetDoneTitle": "Reset done",
+            "resetDoneDescription": "Your password has been successfully reset.",
+            "setNewPasswordTitle": "Set new password",
+            "setNewPasswordDescription": "Your new password must be different from the previous one.",
+            "continue": "Continue",
+            "backText": "Back to",
+            "signIn": "Sign in",
+            "errorMessage": "An error occurred.",
+            "password": "Password",
+            "confirmPassword": "Confirm Password",
+            "submit": "submit"
+        },
+        "getPhoneNumber": {
+            "title": "Phone Number",
+            "description": "Please enter your phone number to receive a verification code.",
+            "continue": "Continue",
+            "errorMessage": "An error occurred.",
+            "phoneNumber": "Phone Number",
+            "confirm": "submit"
+        }
+    }
+}

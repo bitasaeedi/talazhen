@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>کد تایید</title>
+    <script type="module">
+      import "https://unpkg.com/@fluentui/web-components@latest?module";
+    </script>
+    <style>
+      :root {
+        --dark-bg: #475569;
+        --accent: #2196f3;
+        --input-border: rgba(255, 255, 255, 0.5);
+        --input-bg: rgba(255, 255, 255, 0.08);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: "Vazirmatn", system-ui, sans-serif;
+        background: #475569e3;
+        overflow-x: hidden;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+      }
+
+      /* Mobile-first: full viewport */
+      .phone-screen {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+        background: #fefeffec;
+      }
+
+      /* ===== TOP SECTION: Image + SVG Shapes ===== */
+      .top-section {
+        flex: 0 0 45%;
+        position: relative;
+        overflow: visible;
+      }
+      .bg-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.3;
+        object-fit: cover;
+      }
+      .shapes-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        overflow: visible;
+      }
+      /* Overlap extension - SVG sits at top of bottom-section */
+      .overlap-svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 30vw;
+        z-index: 1;
+        pointer-events: none;
+        transform: translateY(-99.2%);
+      }
+
+      /* ===== BOTTOM SECTION: Form ===== */
+      .bottom-section {
+        flex: 1;
+        background: var(--dark-bg);
+        display: flex;
+        flex-direction: column;
+        /* justify-content: center; */
+        padding: 30px 35px 36px;
+        gap: 14px;
+        position: relative;
+        z-index: 0;
+      }
+
+      /* Custom styled input wrapper */
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0px;
+        position: relative;
+      }
+      .input-label {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.85);
+        text-align: right;
+      }
+      .custom-input {
+        width: 100%;
+        height: 55px;
+        background: transparent;
+        border: 1px solid var(--input-border);
+        border-radius: 8px;
+        color: #fff;
+        font-size: 15px;
+        padding: 0 14px;
+        direction: rtl;
+        outline: none;
+        /* transition: border-color 0.2s, background 0.2s; */
+      }
+      .custom-input::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .custom-input:focus {
+        border-color: var(--accent);
+        background: transparent;
+      }
+
+      /* Override Fluent styles if using fluent-button */
+      fluent-button.primary-btn {
+        font-family: "Vazirmatn", system-ui, sans-serif !important;
+        font-weight: 400 !important;
+        width: 100%;
+        height: 55px;
+        margin-top: 90px !important;
+        --accent-fill-rest: #364356;
+        --accent-fill-hover: #1e88e5;
+        --accent-fill-active: #1976d2;
+      }
+      fluent-button.primary-btn::part(control) {
+        font-size: 15px;
+        font-weight: 600;
+        border-radius: 8px;
+        border: 0;
+      }
+
+      /* Edit row: edit link right, timer centered */
+      .edit-row {
+        position: relative;
+        margin-bottom: 28px;
+      }
+      .edit-row .edit-link {
+        position: absolute;
+        top: 0;
+        right: 0;
+        color: #ffffffc7;
+        font-size: 15px;
+        cursor: pointer;
+        text-decoration: underline;
+      }
+      .edit-row .timer {
+        display: block;
+        text-align: center;
+        color: #ffffffdc;
+        font-size: 15px;
+        font-weight: 500;
+      }
+      /* Fluent text fields - styled to match custom inputs */
+
+       fluent-text-field {
+        width: 100%;
+        direction: rtl;
+      }
+      fluent-text-field::part(root) {
+        background: transparent;
+        border: 1px solid var(--input-border);
+        border-radius: 8px;
+        height: 50px;
+      }
+      fluent-text-field::part(control) {
+        background: transparent;
+        color: #fff;
+        font-size: 15px;
+        padding: 0 14px;
+        direction: rtl;
+        font-family: "Vazirmatn", system-ui, sans-serif;
+      }
+      fluent-text-field::part(label) {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.85);
+        text-align: right;
+        font-family: "Vazirmatn", system-ui, sans-serif;
+      }
+      fluent-text-field:focus-within::part(root) {
+        border-color: var(--accent);
+      }
+      fluent-text-field::part(control)::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      /* Desktop: phone frame */
+      @media (min-width: 500px) {
+        body {
+          align-items: center;
+        }
+        .phone-screen {
+          width: 440px;
+            height: 90vh;
+          max-height: 780px;
+          border-radius: 32px;
+          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .overlap-svg {
+          height: 120px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="phone-screen">
+      <!-- Top section with background image and SVG shapes -->
+      <div class="top-section">
+        <img src="bg.jpg" alt="" class="bg-image" />
+
+        <!-- Main SVG with all geometric shapes -->
+        <svg
+          class="shapes-svg"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+        >
+          <!-- Large blue polygon from top-left, extending down -->
+          <polygon
+            points="0,0 70,0 0,100 0,100"
+            fill="#5BA4F5"
+            fill-opacity="0.85"
+          />
+
+          <!-- Right side blue triangle (larger) -->
+          <!-- <polygon
+            points="100,10 100,53 65,35"
+            fill="#5BA4F5"
+            fill-opacity=".95"
+          /> -->
+          <!-- Left side blue triangle (smaller, lower) -->
+          <path
+            d="M 100,10 L 100,53 Q 55,45 65,35 Z"
+            fill="#7FB6F9"
+            fill-opacity="0.98"
+          />
+
+          <!-- Right side blue triangle (smaller, lower) -->
+          <path
+            d="M 100,23 L 100,66  Q 55,54  67,45 Z"
+            fill="#475569"
+            fill-opacity="0.98"
+          />
+        </svg>
+      </div>
+
+      <!-- Bottom section with form -->
+      <section class="bottom-section">
+        <!-- SVG triangle overlay at top of bottom section -->
+        <svg
+          class="overlap-svg"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+        >
+          <polygon points="0,0 100,100 0,100" fill="#475569" />
+        </svg>
+
+        <fluent-typography
+          variant="body"
+          style="color: #ffffffc7; font-size: 15px"
+        >
+          کد ثبت نام به شماره تلفن ۰۹۱۲۶۸۹۱۸۱ ارسال شد.
+        </fluent-typography>
+
+        <!-- edit btn and timer -->
+        <div class="edit-row">
+          <fluent-typography class="edit-link" variant="body">
+            ویرایش تلفن
+          </fluent-typography>
+          <fluent-typography class="timer" variant="body" aria-live="polite">
+            ۴:۴۵
+          </fluent-typography>
+        </div>
+
+        <!-- form input and btn -->
+        <form id="signupForm" onsubmit="return false">
+      
+          <div class="input-group">
+            <fluent-text-field
+              id="fullName"
+              autocomplete="name"
+            >
+           نام و نام خانوادگی
+            </fluent-text-field>
+          </div>
+
+          <fluent-button
+            class="primary-btn"
+            appearance="accent"
+            id="submitBtn"
+            style="margin-top: 28px"
+          >
+            ثبت
+          </fluent-button>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      document.getElementById("submitBtn").addEventListener("click", () => {
+        const name = document.getElementById("fullName").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        if (!name || !phone) {
+          alert("لطفا تمام فیلدها را پر کنید");
+          return;
+        }
+        // Handle form submission
+        console.log("Name:", name, "Phone:", phone);
+      });
+    </script>
+  </body>
+</html>

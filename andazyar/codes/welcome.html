@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>خوش آمدید</title>
+    <script type="module">
+      import "https://unpkg.com/@fluentui/web-components@latest?module";
+    </script>
+    <style>
+      :root {
+        --dark-bg: #475569;
+        --blue: #5ba4f5;
+        --light-blue: #7fb6f9;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: "Vazirmatn", system-ui, sans-serif;
+        background: #1a1a1a;
+        overflow-x: hidden;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+      }
+
+      /* Mobile-first: full viewport */
+      .phone-screen {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+        background-color: #ffffff;
+      }
+
+      /* Background image layer */
+      .bg-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+        opacity: 0.25;
+      }
+
+      /* SVG shapes overlay */
+      .shapes-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+        /* animation tuning variables */
+        --stagger: 0.6s;    /* delay step between polygons */
+        --duration: 400ms;  /* single polygon animation duration */
+        --timing: cubic-bezier(.2,.2,.2,1);
+      }
+
+      /* Lightweight container transition as a fallback */
+      .shapes-svg {
+        opacity: 0;
+        transform: translateY(6px) scale(0.997);
+        transition: opacity 3600ms var(--timing), transform 360ms var(--timing);
+      }
+
+      .shapes-svg.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      /* Per-polygon staggered animation (CSS keyframes). Polygons are paused
+         until the parent gets the .visible class so the animation plays on-demand. */
+      .shapes-svg polygon {
+        opacity: 0;
+        transform-box: fill-box;       /* make transforms use the shape bounds */
+        transform-origin: center;
+        will-change: opacity, transform;
+        animation-name: fadeUpScale;
+        animation-duration: var(--duration);
+        animation-timing-function: var(--timing);
+        animation-fill-mode: both;
+        animation-play-state: paused; /* start paused, run when container becomes visible */
+        animation-delay: calc(var(--i, 0) * var(--stagger));
+      }
+
+      /* When the container is visible, run the per-item animations */
+      .shapes-svg.visible polygon {
+        animation-play-state: running;
+      }
+
+      /* Assign incremental indexes for stagger; extend if you add more polygons */
+      .shapes-svg polygon:nth-child(1) { --i: 0; }
+      .shapes-svg polygon:nth-child(2) { --i: 1; }
+      .shapes-svg polygon:nth-child(3) { --i: 2; }
+      .shapes-svg polygon:nth-child(4) { --i: 3; }
+      .shapes-svg polygon:nth-child(5) { --i: 4; }
+
+     @keyframes fadeUpScale {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+      /* Respect users who prefer reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        .shapes-svg,
+        .shapes-svg polygon {
+          transition: none !important;
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+
+      /* Welcome text initial hidden state and animation (same timing as shapes) */
+      .welcome-animated {
+        opacity: 0;
+        transform: translateY(10px) scale(0.995);
+        transition: opacity 600ms cubic-bezier(.2,.9,.2,1), transform 600ms cubic-bezier(.2,.9,.2,1);
+      }
+
+      .welcome-animated.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      /* Content layer */
+      .content {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 30px;
+        text-align: center;
+      }
+
+      /* Welcome text */
+      .welcome-text {
+        color: var(--dark-bg);
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.6;
+        text-shadow: 0 2px 8px rgba(255, 255, 255, 0.3);
+        margin-top: 15vh;
+      }
+
+      /* Button container at bottom */
+      .button-container {
+        position: absolute;
+        bottom: 60px;
+        left: 30px;
+        right: 30px;
+        z-index: 3;
+      }
+
+      /* Start button - outlined style */
+      .start-btn {
+        width: 100%;
+        height: 52px;
+        background: transparent;
+        border: 1.5px solid var(--dark-bg);
+        border-radius: 8px;
+        color: var(--dark-bg);
+        font-size: 16px;
+        font-weight: 500;
+        font-family: "Vazirmatn", system-ui, sans-serif;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .start-btn:hover {
+        background: rgba(71, 85, 105, 0.1);
+      }
+      .start-btn:active {
+        transform: scale(0.98);
+      }
+      /* btn */
+      fluent-button {
+        font-family: "Vazirmatn", system-ui, sans-serif !important;
+        font-weight: 400 !important;
+        width: 150px;
+        height: 40px;
+        margin-top: 90px !important;
+        --accent-fill-rest: #364356;
+        color: rgba(255, 255, 255, 0.87);
+        cursor: pointer;
+        position: relative;
+        bottom: 73px;
+        left:15px
+      }
+      fluent-button::part(control) {
+        font-size: 14px;
+        font-weight: 600;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+      }
+
+      /* Desktop: phone frame */
+      @media (min-width: 500px) {
+        body {
+          align-items: center;
+          background: #333;
+        }
+        .phone-screen {
+          width: 390px;
+          height: 90vh;
+          max-height: 780px;
+          border-radius: 32px;
+          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        .welcome-text {
+          font-size: 24px;
+        }
+        .button-container {
+          bottom: 50px;
+          left: 35px;
+          right: 35px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="phone-screen">
+      <!-- Background image -->
+      <img src="bg.jpg" alt="" class="bg-image" />
+
+      <!-- SVG geometric shapes -->
+      <svg class="shapes-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <!-- Large blue shape from top-left extending down -->
+        <polygon points="0,0 90,0 0,40" fill="#5BA4F5" fill-opacity="0.95" />
+
+        <!-- Blue shape on right side -->
+        <polygon
+          points="100,2 100,40 25,36"
+          fill="#5BA4F5"
+          fill-opacity="0.95"
+        />
+        <polygon
+          points="100,20 100,55 45,45"
+          fill="#475569"
+          fill-opacity="0.99"
+        />
+
+        <!-- Dark shape extending to bottom -->
+        <polygon
+          points="100,55 100,100 60,100 0,100"
+          fill="#475569"
+          fill-opacity="0.92"
+        />
+
+        <!-- Dark triangle bottom-left area -->
+        <polygon
+          points="0,80 49,85 20,100 0,100"
+          fill="#5BA4F5"
+          fill-opacity="0.80"
+        />
+      </svg>
+
+      <!-- Welcome text centered -->
+      <div class="content">
+        <fluent-text
+          block
+          class="welcome-animated"
+          style="
+            color: var(--dark-bg);
+            font-size: 29px;
+            font-weight: 900;
+            line-height: 1.6;
+            position: relative;
+            top:65px;
+            right: 45px;
+            text-align: right;
+          "
+        >
+          به اپلیکیشن اندازه یار<br />خوش آمدید
+        </fluent-text>
+      </div>
+
+
+    </main>
+
+    <script>
+      // Safely attach start button listener if element exists
+      const startBtn = document.getElementById("startBtn");
+      if (startBtn) {
+        startBtn.addEventListener("click", () => {
+          window.location.href = "login.html";
+        });
+      }
+
+      // Animate SVG shapes: add .visible after 2 seconds
+      document.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => {
+          const svg = document.querySelector(".shapes-svg");
+          if (svg) svg.classList.add("visible");
+          const welcomeText = document.querySelector(".welcome-animated");
+          if (welcomeText) welcomeText.classList.add("visible");
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>
